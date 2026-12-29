@@ -6,7 +6,7 @@ const THEME_KEY = 'ppbm-theme';
 const LIGHT_THEME = 'ppbm-light';
 const DARK_THEME = 'ppbm-dark';
 
-export function getPreferredTheme() {
+function getPreferredTheme() {
   try {
     const stored = window.localStorage.getItem(THEME_KEY);
     if (stored === LIGHT_THEME || stored === DARK_THEME) {
@@ -20,7 +20,7 @@ export function getPreferredTheme() {
     : LIGHT_THEME;
 }
 
-export function applyTheme(theme) {
+function applyTheme(theme) {
   const safeTheme = theme === DARK_THEME ? DARK_THEME : LIGHT_THEME;
   document.documentElement.setAttribute('data-theme', safeTheme);
   document.querySelectorAll('[data-theme-toggle]').forEach((el) => {
@@ -38,7 +38,7 @@ export function applyTheme(theme) {
   });
 }
 
-export function toggleTheme() {
+function toggleTheme() {
   const current = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
   const next = current === DARK_THEME ? LIGHT_THEME : DARK_THEME;
   try {
@@ -49,7 +49,7 @@ export function toggleTheme() {
   applyTheme(next);
 }
 
-export function initTheme() {
+function initTheme() {
   applyTheme(getPreferredTheme());
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -74,3 +74,7 @@ export function initTheme() {
     }
   });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  initTheme();
+});

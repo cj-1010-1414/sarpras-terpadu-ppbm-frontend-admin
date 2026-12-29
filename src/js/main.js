@@ -3,8 +3,6 @@
  * Catatan arsitektur: tidak ada injeksi template HTML dari JS.
  * Seluruh markup berdiri sendiri di masing-masing file .html.
  */
-import { initTheme } from "../mode.js";
-
 function showToast(message, variant = "info") {
   const stack = document.getElementById("ppbm-toast");
   const textEl = document.getElementById("ppbm-toast-text");
@@ -497,7 +495,6 @@ function initBlogPreviewModal() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initTheme();
   initToastClose();
   initDrawerUx();
   initModals();
