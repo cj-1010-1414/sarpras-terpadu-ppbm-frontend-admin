@@ -831,41 +831,79 @@
                         </div>
                       </td>
                       <td>
-                        <form
-                          method="post"
+                        <!-- Parent wrapper baru (diperlukan agar dua <form> berdampingan secara valid) -->
+                        <div
                           class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-[240px]"
                         >
-                          <select
-                            name="way_of_address"
-                            aria-label="Sapaan Ahmad Fauzi"
-                            class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-36 shrink-0"
+                          <!-- Form lama: hapus class min-w-[240px] dari sini -->
+                          <form
+                            method="post"
+                            class="flex flex-col sm:flex-row sm:items-center gap-2"
                           >
-                            <option value="">— Tanpa Sapaan —</option>
-                            <option value="Mas" selected>Mas</option>
-                            <option value="Cak">Cak</option>
-                            <option value="Pak">Pak</option>
-                            <option value="Abah">Abah</option>
-                            <option value="Mr.">Mr.</option>
-                          </select>
+                            <select
+                              name="way_of_address"
+                              aria-label="Sapaan Ahmad Fauzi"
+                              class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-36 shrink-0"
+                            >
+                              <option value="">— Tanpa Sapaan —</option>
+                              <option value="Mas" selected>Mas</option>
+                              <option value="Cak">Cak</option>
+                              <option value="Pak">Pak</option>
+                              <option value="Abah">Abah</option>
+                              <option value="Mr.">Mr.</option>
+                            </select>
 
-                          <select
-                            name="role"
-                            aria-label="Peran Ahmad Fauzi"
-                            class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-44 shrink-0"
-                          >
-                            <option value="user">User</option>
-                            <option value="admin" selected>Admin</option>
-                            <option value="super_admin">Super Admin</option>
-                          </select>
+                            <select
+                              name="role"
+                              aria-label="Peran Ahmad Fauzi"
+                              class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-44 shrink-0"
+                            >
+                              <option value="user">User</option>
+                              <option value="admin" selected>Admin</option>
+                              <option value="super_admin">Super Admin</option>
+                            </select>
 
-                          <button
-                            type="submit"
-                            name="save"
-                            class="btn btn-sm btn-primary px-4 shrink-0"
-                          >
-                            Simpan
-                          </button>
-                        </form>
+                            <button
+                              type="submit"
+                              name="save"
+                              class="btn btn-sm btn-primary px-4 shrink-0"
+                            >
+                              Simpan
+                            </button>
+                          </form>
+
+                          <!-- Komponen Hapus Baru (tampilkan hanya saat akun boleh dihapus) -->
+                          <form method="post" class="shrink-0">
+                            <button
+                              type="submit"
+                              name="delete"
+                              onclick="
+                                return confirm(
+                                  'Yakin ingin menghapus akun ini?',
+                                );
+                              "
+                              class="btn btn-sm btn-outline border-error/40 text-error hover:bg-error hover:text-error-content hover:border-error w-full sm:w-auto gap-1 shrink-0"
+                            >
+                              <svg
+                                class="w-3.5 h-3.5 shrink-0"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="M3 6h18" />
+                                <path
+                                  d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"
+                                />
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                              </svg>
+                              Hapus
+                            </button>
+                          </form>
+                        </div>
                       </td>
                     </tr>
 
