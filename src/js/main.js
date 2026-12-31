@@ -266,7 +266,7 @@ function initImageUploads() {
       if (maxBytes > 0 && file.size > maxBytes) {
         const maxKb = Math.round(maxBytes / 1024);
         if (status) {
-          status.textContent = `Ukuran file ${sizeKb} KB melebihi batas ${maxKb} KB. Kompres terlebih dahulu atau aktifkan resize server PHP.`;
+          status.textContent = `Ukuran file ${sizeKb} KB melebihi batas ${maxKb} KB. Kompres terlebih dahulu.`;
           status.className = "text-xs text-error mt-1.5 font-medium";
         }
         showToast(

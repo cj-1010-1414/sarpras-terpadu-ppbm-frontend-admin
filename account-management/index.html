@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="id" data-theme="ppbm-light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Daftar Pengurus &amp; Peran — Portal Admin Sarpras PP. Baitul Mukhlasin
+      Malang
+    </title>
+    <meta
+      name="description"
+      content="Portal Administrasi Divisi Sarana dan Prasarana Pondok Pesantren Baitul Mukhlasin Malang."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("ppbm-theme");
+          var theme =
+            saved === "ppbm-dark" || saved === "ppbm-light"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "ppbm-dark"
+                : "ppbm-light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "ppbm-light");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/mode.js"></script>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body class="min-h-screen antialiased bg-base-200 text-base-content">
+    <!-- Notifikasi Toast Melayang Atas-Tengah -->
+    <div
+      id="ppbm-toast"
+      class="toast toast-top toast-center z-50 hidden max-w-md w-full px-4"
+      role="status"
+      aria-live="polite"
+    >
+      <div
+        id="ppbm-toast-alert"
+        class="alert border border-base-300 bg-base-100 text-base-content text-sm shadow-sm flex items-center gap-2 py-2.5 px-4"
+      >
+        <span id="ppbm-toast-text" class="flex-1"></span>
+        <button
+          type="button"
+          class="btn btn-xs btn-ghost btn-square"
+          data-toast-close
+          aria-label="Tutup notifikasi"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer lg:drawer-open min-h-screen">
+      <input id="admin-drawer" type="checkbox" class="drawer-toggle" />
+
+      <!-- Konten Utama -->
+      <div class="drawer-content flex flex-col min-h-screen min-w-0">
+        <!-- Top Navbar -->
+        <header
+          class="navbar bg-base-100/95 backdrop-blur border-b border-base-300 sticky top-0 z-30 px-3 sm:px-5 lg:px-7 min-h-[60px]"
+        >
+          <div class="flex-1 flex items-center gap-2 min-w-0">
+            <label
+              for="admin-drawer"
+              class="btn btn-ghost btn-square btn-sm lg:hidden"
+              aria-label="Buka menu navigasi"
+            >
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              >
+                <path d="M4 6h16" />
+                <path d="M4 12h16" />
+                <path d="M4 18h16" />
+              </svg>
+            </label>
+            <div class="breadcrumbs text-xs sm:text-sm py-0 overflow-hidden">
+              <ul>
+                <li class="hidden sm:inline-flex text-base-content/60">
+                  Akun &amp; Otoritas
+                </li>
+                <li class="text-base-content font-medium">
+                  Daftar Pengurus &amp; Peran
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex-none flex items-center gap-1.5 sm:gap-2">
+            <!-- Tombol Ganti Tema -->
+            <button
+              type="button"
+              data-theme-toggle
+              class="btn btn-ghost btn-sm btn-square border border-transparent hover:border-base-300"
+              aria-label="Ubah tema warna"
+              title="Beralih mode tema"
+            >
+              <svg
+                class="w-[18px] h-[18px] ppbm-icon-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+              <svg
+                class="w-[18px] h-[18px] ppbm-icon-moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+
+            <!-- Tautan Notifikasi -->
+            <a
+              href="/notifications.html"
+              class="btn btn-ghost btn-sm btn-square relative border border-transparent hover:border-base-300"
+              aria-label="Lihat notifikasi"
+            >
+              <svg
+                class="w-[18px] h-[18px] shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span
+                data-unread-count
+                data-hide-zero
+                class="badge badge-error badge-xs text-[10px] font-semibold absolute -top-0.5 -right-0.5 px-1 min-w-[16px] h-[16px] tabular-nums"
+                >4</span
+              >
+            </a>
+
+            <!-- Dropdown Akun Pengurus -->
+            <div class="dropdown dropdown-end">
+              <div
+                tabindex="0"
+                role="button"
+                class="btn btn-ghost btn-sm gap-2 px-1.5 sm:px-2 border border-transparent hover:border-base-300"
+              >
+                <div class="avatar">
+                  <div
+                    class="w-7 h-7 rounded-full ring-1 ring-base-300 overflow-hidden"
+                  >
+                    <img
+                      src="/avatar-placeholder.svg"
+                      alt="Foto profil pengurus"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="hidden md:flex flex-col items-start leading-tight text-left"
+                >
+                  <span
+                    class="text-xs font-semibold text-base-content truncate max-w-[120px]"
+                    >Atok Fakhrudin</span
+                  >
+                  <span class="text-[10px] text-primary font-medium"
+                    >Super Power Admin</span
+                  >
+                </div>
+              </div>
+              <ul
+                tabindex="0"
+                class="dropdown-content menu bg-base-100 border border-base-300 rounded-box z-40 mt-2 w-56 p-1.5 shadow-sm text-sm"
+              >
+                <li
+                  class="px-2.5 py-2 border-b border-base-300 mb-1 pointer-events-none"
+                >
+                  <p class="font-semibold text-xs text-base-content">
+                    Atok Fakhrudin
+                  </p>
+                  <p class="text-[11px] text-base-content/60">
+                    Super Power Admin · Pusat
+                  </p>
+                </li>
+                <li>
+                  <a href="/profile.html"
+                    ><svg
+                      class="w-[18px] h-[18px] shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M20 21a8 8 0 0 0-16 0" />
+                    </svg>
+                    Profil Saya</a
+                  >
+                </li>
+                <li>
+                  <a href="/admins/index.html"
+                    ><svg
+                      class="w-[18px] h-[18px] shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    Pengurus &amp; Peran</a
+                  >
+                </li>
+                <li class="border-t border-base-300 mt-1 pt-1">
+                  <button
+                    type="button"
+                    data-modal-open="modal-logout"
+                    class="text-error hover:bg-error/10"
+                  >
+                    <svg
+                      class="w-4 h-4 shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                      <polyline points="16 17 21 12 16 7" />
+                      <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    Keluar
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </header>
+
+        <!-- Area Kerja Halaman -->
+        <main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
+          <section class="space-y-6">
+            <!-- Header Halaman & Ringkasan Singkat -->
+            <div
+              class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3"
+            >
+              <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+                  Kelola Akun &amp; Peran
+                </h1>
+                <p class="text-sm text-base-content/70 mt-0.5">
+                  Tinjau pendaftaran akun baru serta atur sapaan dan peran
+                  pengurus Sarpras PP. Baitul Mukhlasin Malang.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span
+                  class="ppbm-card px-3 py-1.5 inline-flex items-center gap-2 text-xs"
+                >
+                  <span
+                    class="w-2 h-2 rounded-full bg-warning shrink-0"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="text-base-content/65">Menunggu:</span>
+                  <strong class="font-semibold text-base-content tabular-nums"
+                    >2</strong
+                  >
+                </span>
+                <span
+                  class="ppbm-card px-3 py-1.5 inline-flex items-center gap-2 text-xs"
+                >
+                  <span
+                    class="w-2 h-2 rounded-full bg-primary shrink-0"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="text-base-content/65">Terdaftar:</span>
+                  <strong class="font-semibold text-base-content tabular-nums"
+                    >5</strong
+                  >
+                </span>
+              </div>
+            </div>
+
+            <!-- =====================================================
+                 Bagian 1: Pendaftaran Menunggu Persetujuan
+                 ===================================================== -->
+            <div class="ppbm-card overflow-hidden">
+              <div
+                class="p-4 sm:p-5 border-b border-base-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+              >
+                <div class="flex items-start gap-3">
+                  <span
+                    class="w-9 h-9 rounded-lg bg-warning/15 text-warning border border-warning/30 flex items-center justify-center shrink-0"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      class="w-[18px] h-[18px] shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h2 class="font-semibold text-base leading-snug">
+                      Pendaftaran Menunggu Persetujuan
+                    </h2>
+                    <p class="text-xs text-base-content/60 mt-0.5">
+                      Verifikasi nomor HP pendaftar baru sebelum mereka dapat
+                      masuk ke portal.
+                    </p>
+                  </div>
+                </div>
+                <span
+                  class="badge badge-sm bg-warning/15 text-warning border-warning/35 font-semibold shrink-0 tabular-nums self-start sm:self-center"
+                >
+                  2 menunggu
+                </span>
+              </div>
+
+              <!-- Tabel Pendaftar Baru (sembunyikan blok ini bila tidak ada data) -->
+              <div class="overflow-x-auto">
+                <table class="table table-sm">
+                  <thead>
+                    <tr
+                      class="text-[11px] uppercase tracking-wider text-base-content/60 bg-base-200/70"
+                    >
+                      <th>Nomor HP</th>
+                      <th>Tanggal Daftar</th>
+                      <th class="text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Baris Contoh 1 -->
+                    <tr class="hover:bg-base-200/35">
+                      <td
+                        class="font-mono text-xs sm:text-sm font-semibold tabular-nums whitespace-nowrap"
+                      >
+                        +6281398765432
+                      </td>
+                      <td
+                        class="text-xs text-base-content/70 tabular-nums whitespace-nowrap"
+                      >
+                        2026-12-30 14:22
+                      </td>
+                      <td class="text-right whitespace-nowrap">
+                        <form
+                          method="post"
+                          class="inline-flex items-center justify-end gap-1.5"
+                        >
+                          <button
+                            type="submit"
+                            name="approve"
+                            class="btn btn-sm btn-primary gap-1"
+                          >
+                            <svg
+                              class="w-3.5 h-3.5 shrink-0"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.25"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                            Setujui
+                          </button>
+                          <button
+                            type="submit"
+                            name="reject"
+                            class="btn btn-sm btn-outline border-error/40 text-error hover:bg-error hover:text-error-content hover:border-error gap-1"
+                          >
+                            <svg
+                              class="w-3.5 h-3.5 shrink-0"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d="M18 6 6 18" />
+                              <path d="m6 6 12 12" />
+                            </svg>
+                            Tolak
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+
+                    <!-- Baris Contoh 2 -->
+                    <tr class="hover:bg-base-200/35">
+                      <td
+                        class="font-mono text-xs sm:text-sm font-semibold tabular-nums whitespace-nowrap"
+                      >
+                        +6285745678901
+                      </td>
+                      <td
+                        class="text-xs text-base-content/70 tabular-nums whitespace-nowrap"
+                      >
+                        2026-12-31 09:05
+                      </td>
+                      <td class="text-right whitespace-nowrap">
+                        <form
+                          method="post"
+                          class="inline-flex items-center justify-end gap-1.5"
+                        >
+                          <button
+                            type="submit"
+                            name="approve"
+                            class="btn btn-sm btn-primary gap-1"
+                          >
+                            <svg
+                              class="w-3.5 h-3.5 shrink-0"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.25"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                            Setujui
+                          </button>
+                          <button
+                            type="submit"
+                            name="reject"
+                            class="btn btn-sm btn-outline border-error/40 text-error hover:bg-error hover:text-error-content hover:border-error gap-1"
+                          >
+                            <svg
+                              class="w-3.5 h-3.5 shrink-0"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d="M18 6 6 18" />
+                              <path d="m6 6 12 12" />
+                            </svg>
+                            Tolak
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Status Kosong (tampilkan blok ini dan sembunyikan tabel di atas saat 0 akun menunggu)
+              <div class="p-8 text-center space-y-2">
+                <span
+                  class="w-10 h-10 mx-auto rounded-lg bg-success/10 text-success border border-success/25 flex items-center justify-center"
+                  aria-hidden="true"
+                >
+                  <svg
+                    class="w-5 h-5 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <p class="text-sm font-medium text-base-content">
+                  Tidak ada akun yang menunggu persetujuan
+                </p>
+                <p class="text-xs text-base-content/60">
+                  Pendaftaran nomor HP baru akan muncul di sini untuk ditinjau.
+                </p>
+              </div>
+              -->
+            </div>
+
+            <!-- =====================================================
+                 Bagian 2: Pengaturan Sapaan & Peran Pengurus
+                 ===================================================== -->
+            <div class="ppbm-card overflow-hidden" data-filter-scope>
+              <div
+                class="p-4 sm:p-5 border-b border-base-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+              >
+                <div class="flex items-start gap-3">
+                  <span
+                    class="w-9 h-9 rounded-lg bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      class="w-[18px] h-[18px] shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h2 class="font-semibold text-base leading-snug">
+                      Pengaturan Sapaan &amp; Peran
+                    </h2>
+                    <p class="text-xs text-base-content/60 mt-0.5">
+                      Ubah sapaan dan tingkat peran per akun, lalu klik
+                      <strong>Simpan</strong> pada baris yang diubah.
+                    </p>
+                  </div>
+                </div>
+                <p
+                  class="text-xs text-base-content/60 tabular-nums shrink-0 self-start sm:self-center"
+                >
+                  <span
+                    data-filter-count
+                    class="font-semibold text-base-content"
+                    >5</span
+                  >
+                  akun ditampilkan
+                </p>
+              </div>
+
+              <!-- Bar Pencarian & Filter Peran -->
+              <div
+                class="p-4 bg-base-200/40 border-b border-base-300 grid grid-cols-1 sm:grid-cols-3 gap-3"
+              >
+                <label
+                  class="input input-sm border-base-300 bg-base-100 flex items-center gap-2 sm:col-span-2"
+                >
+                  <svg
+                    class="w-4 h-4 shrink-0 opacity-60"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    type="search"
+                    data-filter-search
+                    placeholder="Cari nomor HP, nama lengkap, atau nama panggilan…"
+                    class="grow"
+                  />
+                </label>
+                <select
+                  data-filter-select
+                  data-filter-key="role"
+                  aria-label="Filter berdasarkan peran"
+                  class="select select-sm border-base-300 bg-base-100"
+                >
+                  <option value="all">Semua Peran</option>
+                  <option value="super_admin">Super Admin</option>
+                  <option value="admin">Admin</option>
+                  <option value="user">User</option>
+                </select>
+              </div>
+
+              <!-- Tabel Akun Terdaftar -->
+              <div class="overflow-x-auto">
+                <table class="table table-sm">
+                  <thead>
+                    <tr
+                      class="text-[11px] uppercase tracking-wider text-base-content/60 bg-base-200/70"
+                    >
+                      <th>HP</th>
+                      <th>Nama</th>
+                      <th>Sapaan &amp; Peran</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Contoh 1: Super Admin Utama (peran terkunci, sapaan tetap dapat diubah) -->
+                    <tr
+                      data-filter-item
+                      data-role="super_admin"
+                      data-search-text="+6281234567890 atok fakhrudin atok super admin utama"
+                      class="hover:bg-base-200/35"
+                    >
+                      <td
+                        class="font-mono text-xs tabular-nums whitespace-nowrap"
+                      >
+                        +6281234567890
+                      </td>
+                      <td class="whitespace-nowrap">
+                        <div class="flex items-center gap-2.5">
+                          <span class="avatar shrink-0">
+                            <span
+                              class="block w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-200"
+                            >
+                              <img
+                                src="/avatar-placeholder.svg"
+                                alt="Foto profil Atok Fakhrudin"
+                                class="w-full h-full object-cover"
+                              />
+                            </span>
+                          </span>
+                          <div class="leading-tight">
+                            <p class="text-sm font-medium text-base-content">
+                              Atok Fakhrudin
+                              <span
+                                class="text-xs font-normal text-base-content/60"
+                                >(Atok)</span
+                              >
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <form
+                          method="post"
+                          class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-[240px]"
+                        >
+                          <select
+                            name="way_of_address"
+                            aria-label="Sapaan Atok Fakhrudin"
+                            class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-36 shrink-0"
+                          >
+                            <option value="" selected>— Tanpa Sapaan —</option>
+                            <option value="Mas">Mas</option>
+                            <option value="Cak">Cak</option>
+                            <option value="Pak">Pak</option>
+                            <option value="Abah">Abah</option>
+                            <option value="Mr.">Mr.</option>
+                          </select>
+
+                          <!-- Tampilan peran terkunci (saat field role tidak ditampilkan/diedit) -->
+                          <span
+                            class="inline-flex items-center justify-center sm:justify-start gap-1.5 h-8 px-2.5 rounded-lg bg-accent/15 text-accent border border-accent/30 text-xs font-semibold whitespace-nowrap w-full sm:w-44 shrink-0"
+                          >
+                            <svg
+                              class="w-3.5 h-3.5 shrink-0"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.75"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <rect
+                                x="3"
+                                y="11"
+                                width="18"
+                                height="11"
+                                rx="2"
+                              />
+                              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            <span>Super Admin</span>
+                            <span
+                              class="badge badge-xs bg-accent text-accent-content border-0 font-bold"
+                              >Utama</span
+                            >
+                          </span>
+
+                          <button
+                            type="submit"
+                            name="save"
+                            class="btn btn-sm btn-primary px-4 shrink-0"
+                          >
+                            Simpan
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+
+                    <!-- Contoh 2: Super Admin Utama Kedua (peran terkunci) -->
+                    <tr
+                      data-filter-item
+                      data-role="super_admin"
+                      data-search-text="+6281298761234 hasan basri hasan pak super admin utama"
+                      class="hover:bg-base-200/35"
+                    >
+                      <td
+                        class="font-mono text-xs tabular-nums whitespace-nowrap"
+                      >
+                        +6281298761234
+                      </td>
+                      <td class="whitespace-nowrap">
+                        <div class="flex items-center gap-2.5">
+                          <span class="avatar shrink-0">
+                            <span
+                              class="block w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-200"
+                            >
+                              <img
+                                src="/avatar-placeholder.svg"
+                                alt="Foto profil Hasan Basri"
+                                class="w-full h-full object-cover"
+                              />
+                            </span>
+                          </span>
+                          <div class="leading-tight">
+                            <p class="text-sm font-medium text-base-content">
+                              Hasan Basri
+                              <span
+                                class="text-xs font-normal text-base-content/60"
+                                >(Hasan)</span
+                              >
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <form
+                          method="post"
+                          class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-[240px]"
+                        >
+                          <select
+                            name="way_of_address"
+                            aria-label="Sapaan Hasan Basri"
+                            class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-36 shrink-0"
+                          >
+                            <option value="">— Tanpa Sapaan —</option>
+                            <option value="Mas">Mas</option>
+                            <option value="Cak">Cak</option>
+                            <option value="Pak" selected>Pak</option>
+                            <option value="Abah">Abah</option>
+                            <option value="Mr.">Mr.</option>
+                          </select>
+
+                          <span
+                            class="inline-flex items-center justify-center sm:justify-start gap-1.5 h-8 px-2.5 rounded-lg bg-accent/15 text-accent border border-accent/30 text-xs font-semibold whitespace-nowrap w-full sm:w-44 shrink-0"
+                          >
+                            <svg
+                              class="w-3.5 h-3.5 shrink-0"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.75"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <rect
+                                x="3"
+                                y="11"
+                                width="18"
+                                height="11"
+                                rx="2"
+                              />
+                              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            <span>Super Admin</span>
+                            <span
+                              class="badge badge-xs bg-accent text-accent-content border-0 font-bold"
+                              >Utama</span
+                            >
+                          </span>
+
+                          <button
+                            type="submit"
+                            name="save"
+                            class="btn btn-sm btn-primary px-4 shrink-0"
+                          >
+                            Simpan
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+
+                    <!-- Contoh 3: Admin (sapaan & peran dapat diubah) -->
+                    <tr
+                      data-filter-item
+                      data-role="admin"
+                      data-search-text="+6285611223344 ahmad fauzi fauzi mas admin"
+                      class="hover:bg-base-200/35"
+                    >
+                      <td
+                        class="font-mono text-xs tabular-nums whitespace-nowrap"
+                      >
+                        +6285611223344
+                      </td>
+                      <td class="whitespace-nowrap">
+                        <div class="flex items-center gap-2.5">
+                          <span class="avatar shrink-0">
+                            <span
+                              class="block w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-200"
+                            >
+                              <img
+                                src="/avatar-placeholder.svg"
+                                alt="Foto profil Ahmad Fauzi"
+                                class="w-full h-full object-cover"
+                              />
+                            </span>
+                          </span>
+                          <div class="leading-tight">
+                            <p class="text-sm font-medium text-base-content">
+                              Ahmad Fauzi
+                              <span
+                                class="text-xs font-normal text-base-content/60"
+                                >(Fauzi)</span
+                              >
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <form
+                          method="post"
+                          class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-[240px]"
+                        >
+                          <select
+                            name="way_of_address"
+                            aria-label="Sapaan Ahmad Fauzi"
+                            class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-36 shrink-0"
+                          >
+                            <option value="">— Tanpa Sapaan —</option>
+                            <option value="Mas" selected>Mas</option>
+                            <option value="Cak">Cak</option>
+                            <option value="Pak">Pak</option>
+                            <option value="Abah">Abah</option>
+                            <option value="Mr.">Mr.</option>
+                          </select>
+
+                          <select
+                            name="role"
+                            aria-label="Peran Ahmad Fauzi"
+                            class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-44 shrink-0"
+                          >
+                            <option value="user">User</option>
+                            <option value="admin" selected>Admin</option>
+                            <option value="super_admin">Super Admin</option>
+                          </select>
+
+                          <button
+                            type="submit"
+                            name="save"
+                            class="btn btn-sm btn-primary px-4 shrink-0"
+                          >
+                            Simpan
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+
+                    <!-- Contoh 4: User (sapaan & peran dapat diubah) -->
+                    <tr
+                      data-filter-item
+                      data-role="user"
+                      data-search-text="+6285299887766 budi santoso budi cak user"
+                      class="hover:bg-base-200/35"
+                    >
+                      <td
+                        class="font-mono text-xs tabular-nums whitespace-nowrap"
+                      >
+                        +6285299887766
+                      </td>
+                      <td class="whitespace-nowrap">
+                        <div class="flex items-center gap-2.5">
+                          <span class="avatar shrink-0">
+                            <span
+                              class="block w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-200"
+                            >
+                              <img
+                                src="/avatar-placeholder.svg"
+                                alt="Foto profil Budi Santoso"
+                                class="w-full h-full object-cover"
+                              />
+                            </span>
+                          </span>
+                          <div class="leading-tight">
+                            <p class="text-sm font-medium text-base-content">
+                              Budi Santoso
+                              <span
+                                class="text-xs font-normal text-base-content/60"
+                                >(Budi)</span
+                              >
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <form
+                          method="post"
+                          class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-[240px]"
+                        >
+                          <select
+                            name="way_of_address"
+                            aria-label="Sapaan Budi Santoso"
+                            class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-36 shrink-0"
+                          >
+                            <option value="">— Tanpa Sapaan —</option>
+                            <option value="Mas">Mas</option>
+                            <option value="Cak" selected>Cak</option>
+                            <option value="Pak">Pak</option>
+                            <option value="Abah">Abah</option>
+                            <option value="Mr.">Mr.</option>
+                          </select>
+
+                          <select
+                            name="role"
+                            aria-label="Peran Budi Santoso"
+                            class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-44 shrink-0"
+                          >
+                            <option value="user" selected>User</option>
+                            <option value="admin">Admin</option>
+                            <option value="super_admin">Super Admin</option>
+                          </select>
+
+                          <button
+                            type="submit"
+                            name="save"
+                            class="btn btn-sm btn-primary px-4 shrink-0"
+                          >
+                            Simpan
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+
+                    <!-- Contoh 5: Akun baru disetujui, profil belum dilengkapi -->
+                    <tr
+                      data-filter-item
+                      data-role="user"
+                      data-search-text="+6281911223344 belum lengkap user"
+                      class="hover:bg-base-200/35"
+                    >
+                      <td
+                        class="font-mono text-xs tabular-nums whitespace-nowrap"
+                      >
+                        +6281911223344
+                      </td>
+                      <td class="whitespace-nowrap">
+                        <div class="flex items-center gap-2.5">
+                          <span class="avatar shrink-0">
+                            <span
+                              class="block w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-200"
+                            >
+                              <img
+                                src="/avatar-placeholder.svg"
+                                alt="Foto profil belum tersedia"
+                                class="w-full h-full object-cover"
+                              />
+                            </span>
+                          </span>
+                          <div class="leading-tight">
+                            <p class="text-sm text-base-content/60">
+                              — <span class="text-xs">(—)</span>
+                            </p>
+                            <p class="text-[11px] text-warning font-medium">
+                              Profil belum dilengkapi
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <form
+                          method="post"
+                          class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-[240px]"
+                        >
+                          <select
+                            name="way_of_address"
+                            aria-label="Sapaan pengguna +6281911223344"
+                            class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-36 shrink-0"
+                          >
+                            <option value="" selected>— Tanpa Sapaan —</option>
+                            <option value="Mas">Mas</option>
+                            <option value="Cak">Cak</option>
+                            <option value="Pak">Pak</option>
+                            <option value="Abah">Abah</option>
+                            <option value="Mr.">Mr.</option>
+                          </select>
+
+                          <select
+                            name="role"
+                            aria-label="Peran pengguna +6281911223344"
+                            class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-44 shrink-0"
+                          >
+                            <option value="user" selected>User</option>
+                            <option value="admin">Admin</option>
+                            <option value="super_admin">Super Admin</option>
+                          </select>
+
+                          <button
+                            type="submit"
+                            name="save"
+                            class="btn btn-sm btn-primary px-4 shrink-0"
+                          >
+                            Simpan
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Empty State Hasil Pencarian / Filter -->
+              <div
+                data-filter-empty
+                class="hidden p-8 text-center space-y-2.5 border-t border-base-300"
+              >
+                <p class="text-sm text-base-content/70">
+                  Tidak ada akun pengurus yang sesuai dengan pencarian atau
+                  filter.
+                </p>
+                <button
+                  type="button"
+                  data-filter-reset
+                  class="btn btn-xs btn-outline border-base-300"
+                >
+                  Atur ulang filter
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Footer Instansi -->
+        <footer
+          class="mt-auto border-t border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8 py-5 text-xs text-base-content/70"
+        >
+          <div
+            class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3"
+          >
+            <div class="space-y-1">
+              <p class="font-semibold text-base-content">
+                Divisi Sarana &amp; Prasarana — PP. Baitul Mukhlasin Malang
+              </p>
+              <p class="leading-relaxed">
+                Jl. Wringin Songo No. 40, Dusun Cokro, Desa Sukoanyar, Kecamatan
+                Pakis, Kabupaten Malang, Jawa Timur 65154
+              </p>
+            </div>
+            <div class="flex flex-col md:items-end gap-1 shrink-0">
+              <span
+                class="badge badge-outline border-accent/60 text-accent font-medium text-[11px]"
+                >“Elek siji, elek kabeh”</span
+              >
+              <p class="text-[11px] text-base-content/55">
+                © 2026 Portal Internal Pengurus Sarpras · Tema:
+                <span data-theme-label>Terang</span>
+              </p>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Sidebar Navigasi Kiri -->
+      <div class="drawer-side z-40">
+        <label
+          for="admin-drawer"
+          aria-label="Tutup navigasi"
+          class="drawer-overlay"
+        ></label>
+        <aside
+          class="w-64 min-h-full bg-base-100 border-r border-base-300 flex flex-col justify-between"
+        >
+          <div class="flex flex-col flex-1 min-h-0">
+            <div
+              class="px-4 py-4 border-b border-base-300 flex items-center gap-3 min-h-[60px]"
+            >
+              <div
+                class="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center border border-primary/20 shrink-0"
+              >
+                <svg
+                  class="w-6 h-6"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 48V29.5C16 21.5 23.2 15 32 15C40.8 15 48 21.5 48 29.5V48"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M24 48V33C24 28.6 27.6 25 32 25C36.4 25 40 28.6 40 33V48"
+                    stroke="#b98a2f"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M12 48H52"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="32" cy="11" r="3" fill="#b98a2f" />
+                </svg>
+              </div>
+              <div class="min-w-0 leading-tight">
+                <p
+                  class="font-bold text-sm tracking-tight text-base-content truncate"
+                >
+                  SARPRAS PPBM
+                </p>
+                <p class="text-[11px] text-base-content/60 truncate">
+                  Admin Portal · Malang
+                </p>
+              </div>
+            </div>
+
+            <nav
+              class="flex-1 overflow-y-auto ppbm-scroll px-3 py-4 space-y-5"
+              aria-label="Menu utama"
+            >
+              <div>
+                <p
+                  class="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-base-content/50"
+                >
+                  Utama
+                </p>
+                <ul class="space-y-1">
+                  <li>
+                    <a href="/index.html" class="ppbm-sidebar-link"
+                      ><svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                        <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                        <rect x="3" y="16" width="7" height="5" rx="1.5" /></svg
+                      ><span class="flex-1 truncate">Dasbor</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="/notifications.html" class="ppbm-sidebar-link"
+                      ><svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"
+                        />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg
+                      ><span class="flex-1 truncate">Notifikasi</span
+                      ><span
+                        data-unread-count
+                        data-hide-zero
+                        class="badge badge-xs badge-error tabular-nums font-semibold"
+                        >4</span
+                      ></a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p
+                  class="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-base-content/50"
+                >
+                  Operasional
+                </p>
+                <ul class="space-y-1">
+                  <li>
+                    <a href="/blog/index.html" class="ppbm-sidebar-link"
+                      ><svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                        />
+                        <path d="M14 2v6h6" />
+                        <path d="M16 13H8" />
+                        <path d="M16 17H8" />
+                        <path d="M10 9H8" /></svg
+                      ><span class="flex-1 truncate">Laporan Harian</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="/necessity/index.html" class="ppbm-sidebar-link"
+                      ><svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"
+                        />
+                        <rect x="9" y="3" width="6" height="4" rx="1" />
+                        <path d="M12 11v4" />
+                        <path d="M10 13h4" /></svg
+                      ><span class="flex-1 truncate">Laporan Kebutuhan</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="/equipment/index.html" class="ppbm-sidebar-link"
+                      ><svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                        /></svg
+                      ><span class="flex-1 truncate"
+                        >Peralatan &amp; Perkakas</span
+                      ></a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="/work-programs/index.html"
+                      class="ppbm-sidebar-link"
+                      ><svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                        <path d="m9 16 2 2 4-4" /></svg
+                      ><span class="flex-1 truncate">Program Kerja</span></a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p
+                  class="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-base-content/50"
+                >
+                  Master &amp; Organisasi
+                </p>
+                <ul class="space-y-1">
+                  <li>
+                    <a href="/rooms/index.html" class="ppbm-sidebar-link"
+                      ><svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M3 21h18" />
+                        <path d="M5 21V7l7-4 7 4v14" />
+                        <path d="M9 21v-6h6v6" /></svg
+                      ><span class="flex-1 truncate">Ruang &amp; Area</span></a
+                    >
+                  </li>
+                  <li>
+                    <span
+                      aria-disabled="true"
+                      title="Anda belum memiliki akses ke menu ini"
+                      class="flex items-center gap-3 px-3 py-[0.55rem] rounded-lg border border-transparent text-sm font-medium text-base-content/40 cursor-not-allowed select-none"
+                    >
+                      <svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="9" y="3" width="6" height="5" rx="1" />
+                        <rect x="3" y="16" width="6" height="5" rx="1" />
+                        <rect x="15" y="16" width="6" height="5" rx="1" />
+                        <path d="M12 8v4" />
+                        <path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" />
+                      </svg>
+                      <span class="flex-1 truncate">Divisi</span>
+                      <svg
+                        class="w-3.5 h-3.5 shrink-0 opacity-80"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                      </svg>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p
+                  class="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-base-content/50"
+                >
+                  Akun &amp; Otoritas
+                </p>
+                <ul class="space-y-1">
+                  <li>
+                    <a href="/profile.html" class="ppbm-sidebar-link"
+                      ><svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M20 21a8 8 0 0 0-16 0" /></svg
+                      ><span class="flex-1 truncate">Profil Saya</span></a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="/admins/index.html"
+                      class="ppbm-sidebar-link ppbm-sidebar-link-active"
+                      aria-current="page"
+                      ><svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="m9 12 2 2 4-4" /></svg
+                      ><span class="flex-1 truncate"
+                        >Daftar Pengurus &amp; Peran</span
+                      ><span
+                        class="badge badge-xs bg-accent/15 text-accent border-accent/30 font-semibold"
+                        title="Khusus Super Power Admin"
+                        >SPA</span
+                      ></a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="/account-management/index.html"
+                      class="ppbm-sidebar-link"
+                    >
+                      <svg
+                        class="w-[18px] h-[18px] shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                      </svg>
+                      <span class="flex-1 truncate">Kelola Akun</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+
+          <div class="p-3 border-t border-base-300 space-y-2.5 bg-base-100">
+            <a
+              href="/profile.html"
+              class="flex items-center gap-2.5 p-2 rounded-lg bg-base-200/70 hover:bg-base-200 border border-base-300 transition-colors"
+            >
+              <div class="avatar shrink-0">
+                <div
+                  class="w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden"
+                >
+                  <img src="/avatar-placeholder.svg" alt="Avatar pengguna" />
+                </div>
+              </div>
+              <div class="min-w-0 leading-tight">
+                <p class="text-xs font-semibold text-base-content truncate">
+                  Atok Fakhrudin
+                </p>
+                <p class="text-[10px] text-primary font-medium truncate">
+                  Super Power Admin
+                </p>
+              </div>
+            </a>
+            <button
+              type="button"
+              data-modal-open="modal-logout"
+              class="btn btn-sm btn-outline border-base-300 hover:btn-error w-full justify-center gap-2 text-xs"
+            >
+              <svg
+                class="w-4 h-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              Keluar dari Portal
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Modal Konfirmasi Keluar -->
+    <dialog id="modal-logout" class="modal modal-bottom sm:modal-middle">
+      <div class="modal-box ppbm-card max-w-sm shadow-lg">
+        <h3 class="font-semibold text-base">Akhiri Sesi Portal?</h3>
+        <p class="text-sm text-base-content/70 mt-1.5 leading-relaxed">
+          Anda akan keluar dari sesi admin Sarpras PP. Baitul Mukhlasin Malang.
+          Hubungkan tombol ini ke rute
+          <code class="font-mono text-xs bg-base-200 px-1 py-0.5 rounded"
+            >Sign:out</code
+          >
+          Nette.
+        </p>
+        <div class="modal-action mt-5">
+          <button type="button" class="btn btn-sm btn-ghost" data-modal-close>
+            Batal
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-error"
+            data-modal-close
+            data-toast-trigger
+            data-toast-message="Sesi berakhir (simulasi UI statis)."
+            data-toast-variant="info"
+          >
+            Ya, Keluar
+          </button>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+    </dialog>
+  </body>
+</html>
