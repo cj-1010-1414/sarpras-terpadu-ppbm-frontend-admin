@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/mode.js"></script>
     <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="./account-management.js"></script>
   </head>
   <body class="min-h-screen antialiased bg-base-200 text-base-content">
     <!-- Notifikasi Toast Melayang Atas-Tengah -->
@@ -873,15 +874,12 @@
                           </form>
 
                           <!-- Komponen Hapus Baru (tampilkan hanya saat akun boleh dihapus) -->
-                          <form method="post" class="shrink-0">
+                          <div class="shrink-0">
                             <button
-                              type="submit"
-                              name="delete"
-                              onclick="
-                                return confirm(
-                                  'Yakin ingin menghapus akun ini?',
-                                );
-                              "
+                              type="button"
+                              data-delete-user
+                              data-user-id="2"
+                              data-user-name="Ahmad Fauzi (+6285611223344)"
                               class="btn btn-sm btn-outline border-error/40 text-error hover:bg-error hover:text-error-content hover:border-error w-full sm:w-auto gap-1 shrink-0"
                             >
                               <svg
@@ -902,7 +900,7 @@
                               </svg>
                               Hapus
                             </button>
-                          </form>
+                          </div>
                         </div>
                       </td>
                     </tr>
@@ -1497,6 +1495,54 @@
         </aside>
       </div>
     </div>
+
+    <dialog id="modal-delete-user" class="modal modal-bottom sm:modal-middle">
+      <div class="modal-box ppbm-card shadow-lg max-w-md">
+        <div class="flex items-start gap-3">
+          <div
+            class="w-10 h-10 rounded-lg bg-error/15 text-error flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <svg
+              class="w-5 h-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-semibold text-base text-base-content">
+              Konfirmasi Hapus Akun Pengurus
+            </h3>
+            <p class="text-sm text-base-content/75 mt-1 leading-relaxed">
+              Yakin ingin menghapus
+              <strong id="delete-user-name" class="text-base-content"
+                >akun ini</strong
+              >? Tindakan ini tidak dapat dibatalkan setelah terhubung ke basis
+              data.
+            </p>
+          </div>
+        </div>
+
+        <form id="delete-user-form" method="post" class="modal-action mt-5">
+          <input type="hidden" name="user_id" id="delete-user-id" value="" />
+          <button type="button" class="btn btn-sm btn-ghost" data-modal-close>
+            Batal
+          </button>
+          <button type="submit" name="delete" class="btn btn-sm btn-error">
+            Ya, Hapus
+          </button>
+        </form>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+    </dialog>
 
     <!-- Modal Konfirmasi Keluar -->
     <dialog id="modal-logout" class="modal modal-bottom sm:modal-middle">
