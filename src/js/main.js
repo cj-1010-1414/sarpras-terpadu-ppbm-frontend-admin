@@ -3,6 +3,8 @@
  * Catatan arsitektur: tidak ada injeksi template HTML dari JS.
  * Seluruh markup berdiri sendiri di masing-masing file .html.
  */
+
+// Layout
 function showToast(message, variant = "info") {
   const stack = document.getElementById("ppbm-toast");
   const textEl = document.getElementById("ppbm-toast-text");
@@ -34,6 +36,7 @@ function showToast(message, variant = "info") {
   }, 3500);
 }
 
+// Layout
 function initToastClose() {
   document.querySelectorAll("[data-toast-close]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -51,6 +54,7 @@ function initToastClose() {
   });
 }
 
+// Layout
 function initDrawerUx() {
   const drawerToggle = document.getElementById("admin-drawer");
   if (!(drawerToggle instanceof HTMLInputElement)) return;
@@ -70,6 +74,7 @@ function initDrawerUx() {
   });
 }
 
+// Layout
 function initModals() {
   document.querySelectorAll("[data-modal-open]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
@@ -92,6 +97,7 @@ function initModals() {
   });
 }
 
+// Layout
 function initConfirmDelete() {
   const dialog = document.getElementById("modal-confirm-delete");
   const targetName = document.getElementById("confirm-delete-name");
@@ -125,6 +131,7 @@ function initConfirmDelete() {
   }
 }
 
+// Layout
 function initFilters() {
   const filterScope = document.querySelector("[data-filter-scope]");
   if (!filterScope) return;
@@ -223,6 +230,7 @@ function initFilters() {
   applyFilters();
 }
 
+// Layout
 function initImageUploads() {
   document.querySelectorAll("[data-image-input]").forEach((input) => {
     if (!(input instanceof HTMLInputElement)) return;
@@ -309,131 +317,7 @@ function initImageUploads() {
   });
 }
 
-function initRepeaters() {
-  document.querySelectorAll("[data-repeater]").forEach((group) => {
-    const list = group.querySelector("[data-repeater-list]");
-    const tpl = group.querySelector("[data-repeater-template]");
-    const addBtn = group.querySelector("[data-repeater-add]");
-    const countEl = group.querySelector("[data-repeater-count]");
-    const minItems = Math.max(
-      0,
-      Number(group.getAttribute("data-min-items") || 1),
-    );
-
-    if (
-      !(list instanceof HTMLElement) ||
-      !(tpl instanceof HTMLTemplateElement)
-    ) {
-      return;
-    }
-
-    const initialSnapshot = Array.from(
-      list.querySelectorAll("[data-repeater-item]"),
-    ).map((el) => el.cloneNode(true));
-
-    function sync() {
-      const items = Array.from(list.querySelectorAll("[data-repeater-item]"));
-      items.forEach((item, idx) => {
-        const indexEl = item.querySelector("[data-repeater-index]");
-        if (indexEl) indexEl.textContent = String(idx + 1);
-        const removeBtn = item.querySelector("[data-repeater-remove]");
-        if (removeBtn instanceof HTMLButtonElement) {
-          removeBtn.disabled = items.length <= minItems;
-        }
-      });
-      if (countEl) countEl.textContent = String(items.length);
-    }
-
-    addBtn?.addEventListener("click", () => {
-      const firstEl = tpl.content.firstElementChild;
-      if (!firstEl) return;
-      const clone = firstEl.cloneNode(true);
-      list.appendChild(clone);
-      sync();
-      const field =
-        clone instanceof HTMLElement
-          ? clone.querySelector("textarea, input")
-          : null;
-      if (field instanceof HTMLElement) field.focus();
-    });
-
-    list.addEventListener("click", (e) => {
-      const target = e.target;
-      if (!(target instanceof Element)) return;
-      const removeBtn = target.closest("[data-repeater-remove]");
-      if (!removeBtn) return;
-      const items = list.querySelectorAll("[data-repeater-item]");
-      if (items.length <= minItems) return;
-      removeBtn.closest("[data-repeater-item]")?.remove();
-      sync();
-    });
-
-    group.closest("form")?.addEventListener("reset", () => {
-      const restored = initialSnapshot.map((el) => el.cloneNode(true));
-      list.replaceChildren(...restored);
-      sync();
-    });
-
-    sync();
-  });
-}
-
-function initCoordinatorPicker() {
-  document.querySelectorAll("[data-coord-picker]").forEach((picker) => {
-    const searchInput = picker.querySelector("[data-coord-search]");
-    const items = Array.from(picker.querySelectorAll("[data-coord-item]"));
-    const countEl = picker.querySelector("[data-coord-count]");
-    const emptyEl = picker.querySelector("[data-coord-empty]");
-
-    function syncCount() {
-      const checked = picker.querySelectorAll(
-        "[data-coord-checkbox]:checked",
-      ).length;
-      if (countEl) countEl.textContent = String(checked);
-    }
-
-    function filterItems() {
-      const q =
-        searchInput instanceof HTMLInputElement
-          ? searchInput.value.trim().toLowerCase()
-          : "";
-      let visible = 0;
-      items.forEach((item) => {
-        const text = (
-          item.getAttribute("data-search-text") ||
-          item.textContent ||
-          ""
-        ).toLowerCase();
-        const ok = q === "" || text.includes(q);
-        item.classList.toggle("hidden", !ok);
-        if (ok) visible += 1;
-      });
-      emptyEl?.classList.toggle("hidden", visible > 0);
-    }
-
-    picker.addEventListener("change", (e) => {
-      if (
-        e.target instanceof HTMLInputElement &&
-        e.target.hasAttribute("data-coord-checkbox")
-      ) {
-        syncCount();
-      }
-    });
-
-    searchInput?.addEventListener("input", filterItems);
-
-    picker.closest("form")?.addEventListener("reset", () => {
-      window.setTimeout(() => {
-        if (searchInput instanceof HTMLInputElement) searchInput.value = "";
-        filterItems();
-        syncCount();
-      }, 0);
-    });
-
-    syncCount();
-  });
-}
-
+// Layout
 function initNotifications() {
   const unreadCounters = document.querySelectorAll("[data-unread-count]");
   const markAllBtn = document.getElementById("btn-mark-all-read");
@@ -479,54 +363,6 @@ function initNotifications() {
   });
 }
 
-function initCoordinatorLockToggle() {
-  const toggleBtn = document.getElementById("toggle-coord-preview");
-  const roomSelect = document.getElementById("eq-room-select");
-  const roomHidden = document.getElementById("eq-room-hidden");
-  const lockBadge = document.getElementById("eq-lock-badge");
-  const lockNote = document.getElementById("eq-lock-note");
-  if (!toggleBtn || !(roomSelect instanceof HTMLSelectElement)) return;
-
-  function applyState(locked) {
-    roomSelect.disabled = locked;
-    if (locked && roomHidden instanceof HTMLInputElement) {
-      roomSelect.value = roomHidden.value;
-    }
-    lockBadge?.classList.toggle("hidden", !locked);
-    lockNote?.classList.toggle("hidden", !locked);
-    toggleBtn.textContent = locked
-      ? "Pratinjau: Koordinator Lokasi (Terkunci)"
-      : "Pratinjau: Super Power Admin (Bebas Pilih)";
-    toggleBtn.setAttribute("data-locked-mode", String(locked));
-  }
-
-  toggleBtn.addEventListener("click", () => {
-    const currentlyLocked =
-      toggleBtn.getAttribute("data-locked-mode") === "true";
-    applyState(!currentlyLocked);
-  });
-}
-
-function initBlogPreviewModal() {
-  const dialog = document.getElementById("modal-blog-preview");
-  if (!(dialog instanceof HTMLDialogElement)) return;
-
-  const titleEl = dialog.querySelector("[data-bp-title]");
-  const metaEl = dialog.querySelector("[data-bp-meta]");
-  const divEl = dialog.querySelector("[data-bp-div]");
-  const bodyEl = dialog.querySelector("[data-bp-body]");
-
-  document.querySelectorAll("[data-blog-preview]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (titleEl) titleEl.textContent = btn.getAttribute("data-title") || "";
-      if (metaEl) metaEl.textContent = btn.getAttribute("data-meta") || "";
-      if (divEl) divEl.textContent = btn.getAttribute("data-division") || "";
-      if (bodyEl) bodyEl.textContent = btn.getAttribute("data-excerpt") || "";
-      dialog.showModal();
-    });
-  });
-}
-
 function initFormErrorScroll() {
   const errorBox = document.querySelector("[data-form-error]");
 
@@ -542,10 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initConfirmDelete();
   initFilters();
   initImageUploads();
-  initRepeaters();
-  initCoordinatorPicker();
   initNotifications();
-  initCoordinatorLockToggle();
   initBlogPreviewModal();
   initFormErrorScroll();
 });
